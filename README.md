@@ -41,7 +41,7 @@ cd conversor-moeda-axios
 
 A estrutura foi pensada para projetos estáticos, mantendo a raiz limpa e os recursos organizados:
 
-/dashboard
+/conversor_moeda_axios
 
     │
     ├── assets/              <-- Pasta principal de recursos
