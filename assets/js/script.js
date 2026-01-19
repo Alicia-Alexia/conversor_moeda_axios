@@ -1,4 +1,3 @@
-// Elementos do DOM
 const elements = {
     loading: document.getElementById('loading'),
     content: document.getElementById('converter-content'),
@@ -14,8 +13,6 @@ let rates = {
     USD: 0,
     EUR: 0
 };
-
-// Função para formatar moeda
 const formatCurrency = (value, currency) => {
     return new Intl.NumberFormat('en-US', {
         style: 'currency',
