@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor Global | Portfolio Challenge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="assets/js/script.js" defer></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-gray-800 min-h-screen flex items-center justify-center p-4 text-slate-800">
+
+    <main class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden transform transition-all hover:scale-[1.01]">
+        
+        <header class="bg-indigo-600 p-6 text-white text-center">
+            <h1 class="text-2xl font-bold tracking-wide">Câmbio Agora</h1>
+            <p class="text-indigo-200 text-sm mt-1">Cotação em tempo real</p>
+        </header>
+
+        <div class="p-8">
+            <div id="loading" class="flex flex-col items-center justify-center space-y-3 py-10">
+                <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+                <p class="text-gray-500 text-sm animate-pulse">Buscando cotações...</p>
+            </div>
+
+            <div id="converter-content" class="hidden space-y-6">
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Valor em Reais (BRL)</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-3.5 text-gray-400 font-semibold">R$</span>
+                        <input type="number" id="brl-input" placeholder="0,00" 
+                            class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all font-semibold text-lg text-gray-700 placeholder-gray-300">
+                    </div>
+                </div>
+
+                <div class="relative flex py-2 items-center">
+                    <div class="flex-grow border-t border-gray-100"></div>
+                    <span class="flex-shrink-0 mx-4 text-gray-300 text-xs">EQUIVALE A</span>
+                    <div class="flex-grow border-t border-gray-100"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-center group hover:bg-blue-100 transition-colors">
+                        <div class="text-xs text-blue-500 font-bold mb-1">Dólar Americano</div>
+                        <div class="text-xl font-bold text-blue-800" id="usd-result">---</div>
+                        <div class="text-[10px] text-blue-400 mt-1">1 USD = <span id="usd-rate">...</span></div>
+                    </div>
+
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 text-center group hover:bg-purple-100 transition-colors">
+                        <div class="text-xs text-purple-500 font-bold mb-1">Euro</div>
+                        <div class="text-xl font-bold text-purple-800" id="eur-result">---</div>
+                        <div class="text-[10px] text-purple-400 mt-1">1 EUR = <span id="eur-rate">...</span></div>
+                    </div>
+                </div>
+
+                <p class="text-center text-xs text-gray-400 mt-4">
+                    Atualizado via AwesomeAPI
+                </p>
+            </div>
+
+            <div id="error-message" class="hidden text-center py-4 text-red-500 text-sm bg-red-50 rounded-lg mt-4 border border-red-100">
+                Falha ao carregar dados. Tente novamente.
+            </div>
+        </div>
+    </main>
+</body>
+</html>
